@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexaura Digital — Layanan Digital Premium</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <!-- AOS CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <style>
+    /* ──────────────────────────────────────────────
+       TOKENS
+    ────────────────────────────────────────────── */
+    :root {
+      --gold:        #C9A84C;
+      --gold-light:  #E8C96A;
+      --gold-pale:   #F5EDD3;
+      --black:       #111111;
+      --dark:        #1A1A1A;
+      --dark2:       #222222;
+      --white:       #FFFFFF;
+      --off-white:   #F8F6F0;
+      --muted:       #888888;
+      --font:        'Poppins', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      color: var(--black);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ──────────────────────────────────────────────
+       SCROLLBAR
+    ────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ──────────────────────────────────────────────
+       NAVBAR
+    ────────────────────────────────────────────── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 20px 0;
+      transition: all 0.4s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(24, 24, 24, 0.97);
+      backdrop-filter: blur(12px);
+      padding: 12px 0;
+      box-shadow: 0 2px 30px rgba(201,168,76,0.15);
+    }
+    .nav-brand {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .nav-brand span { color: var(--gold); }
+    .nav-link-custom {
+      color: rgba(255,255,255,0.75) !important;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      padding: 6px 14px !important;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-link-custom::after {
+      content: '';
+      position: absolute; bottom: 0; left: 14px; right: 14px;
+      height: 1px; background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .nav-link-custom:hover { color: var(--gold) !important; }
+    .nav-link-custom:hover::after { transform: scaleX(1); }
+    .btn-nav {
+      background: var(--gold);
+      color: var(--black) !important;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      padding: 8px 22px !important;
+      border-radius: 50px;
+      transition: all 0.3s;
+    }
+    .btn-nav:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(201,168,76,0.4);
+    }
+    .navbar-toggler-custom {
+      background: none; border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 6px; padding: 6px 10px; cursor: pointer;
+    }
+    .navbar-toggler-custom span {
+      display: block; width: 22px; height: 2px;
+      background: var(--gold); margin: 4px 0;
+      transition: all 0.3s;
+    }
+    /* Ubah ikon hamburger jadi X saat menu terbuka */
+.navbar-toggler-custom.open span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+.navbar-toggler-custom.open span:nth-child(2) {
+    opacity: 0;
+}
+.navbar-toggler-custom.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+    /* ──────────────────────────────────────────────
+       HERO
+    ────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+      display: flex; align-items: center;
+    }
+    .hero-bg-img {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80') center/cover no-repeat;
+      opacity: 0.12;
+    }
+    /* Diagonal gold slash */
+    .hero-slash {
+      position: absolute;
+      top: -10%; right: -5%;
+      width: 55%;
+      height: 120%;
+      background: linear-gradient(135deg, transparent 40%, rgba(201,168,76,0.06) 100%);
+      border-left: 1px solid rgba(201,168,76,0.25);
+      transform: skewX(-8deg);
+    }
+    /* Dot grid */
+    .hero-dots {
+      position: absolute; top: 0; right: 0;
+      width: 45%; height: 100%;
+      background-image: radial-gradient(circle, rgba(201,168,76,0.18) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.6;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 2.5px;
+      color: var(--gold); text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block;
+      width: 36px; height: 1px; background: var(--gold);
+    }
+    .hero-title {
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-weight: 800; line-height: 1.1;
+      color: var(--white); letter-spacing: -1px;
+      margin-bottom: 24px;
+    }
+    .hero-title .accent { color: var(--gold); }
+    .hero-title .outline {
+      -webkit-text-stroke: 1.5px var(--gold);
+      color: transparent;
+    }
+    .hero-sub {
+      font-size: 1rem; font-weight: 300; color: rgba(255,255,255,0.65);
+      max-width: 520px; line-height: 1.8; margin-bottom: 40px;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--black);
+      font-weight: 700; font-size: 0.85rem;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 14px 32px;
+      border: none; border-radius: 50px;
+      cursor: pointer; transition: all 0.3s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(201,168,76,0.4);
+      color: var(--black);
+    }
+    .btn-outline-gold {
+      background: transparent;
+      color: var(--gold);
+      font-weight: 600; font-size: 0.85rem;
+      letter-spacing: 1px;
+      padding: 13px 32px;
+      border: 1.5px solid var(--gold); border-radius: 50px;
+      cursor: pointer; transition: all 0.3s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-outline-gold:hover {
+      background: var(--gold);
+      color: var(--black);
+      transform: translateY(-2px);
+    }
+    .hero-stats {
+      display: flex; gap: 36px; margin-top: 56px;
+    }
+    .hero-stat-num {
+      font-size: 2rem; font-weight: 800; color: var(--gold); line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.72rem; color: rgba(255,255,255,0.5);
+      letter-spacing: 1px; margin-top: 4px;
+    }
+    .hero-divider {
+      width: 1px; background: rgba(255,255,255,0.12); align-self: stretch;
+    }
+    .hero-img-card {
+      position: relative; border-radius: 20px; overflow: hidden;
+    }
+    .hero-img-card img {
+      width: 100%; border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    }
+    .hero-badge {
+      position: absolute; bottom: -20px; left: -20px;
+      background: var(--gold);
+      color: var(--black);
+      padding: 16px 20px; border-radius: 14px;
+      font-weight: 800; font-size: 1.3rem;
+      box-shadow: 0 10px 30px rgba(201,168,76,0.4);
+      line-height: 1.2;
+    }
+    .hero-badge small {
+      display: block; font-size: 0.7rem; font-weight: 500;
+      opacity: 0.7; letter-spacing: 1px;
+    }
+
+    /* ──────────────────────────────────────────────
+       TICKER / MARQUEE
+    ────────────────────────────────────────────── */
+    .ticker-wrap {
+      background: var(--gold);
+      padding: 14px 0; overflow: hidden;
+    }
+    .ticker-track {
+      display: flex; gap: 0;
+      animation: ticker 28s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-track span {
+      font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--black); padding: 0 40px;
+    }
+    .ticker-track span i { margin-right: 14px; }
+    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* ──────────────────────────────────────────────
+       SECTION SHARED
+    ────────────────────────────────────────────── */
+    section { padding: 100px 0; }
+    .section-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 3px;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 16px;
+    }
+    .section-eyebrow::before {
+      content: ''; display: block;
+      width: 28px; height: 1.5px; background: var(--gold);
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800; line-height: 1.15;
+      color: var(--black); letter-spacing: -0.5px;
+    }
+    .section-title-white { color: var(--white); }
+    .section-sub {
+      font-size: 0.95rem; font-weight: 300; color: var(--muted);
+      line-height: 1.8; margin-top: 16px;
+    }
+    .gold-rule {
+      width: 52px; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px; margin: 20px 0;
+    }
+
+    /* ──────────────────────────────────────────────
+       ABOUT / PROFILE
+    ────────────────────────────────────────────── */
+    #about { background: var(--off-white); }
+    .about-img-wrap { position: relative; }
+    .about-img-wrap img {
+      border-radius: 20px; width: 100%;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+    }
+    .about-tag {
+      position: absolute; top: 30px; right: -20px;
+      background: var(--dark); color: var(--gold);
+      padding: 14px 20px; border-radius: 14px;
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .about-feature {
+      display: flex; align-items: flex-start; gap: 14px;
+      margin-bottom: 22px;
+    }
+    .about-feature-icon {
+      width: 42px; height: 42px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: var(--black);
+    }
+    .about-feature-title { font-weight: 700; font-size: 0.9rem; }
+    .about-feature-desc { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    /* ──────────────────────────────────────────────
+       SERVICES
+    ────────────────────────────────────────────── */
+    #services { background: var(--dark); position: relative; overflow: hidden; }
+    .services-dots {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(201,168,76,0.12) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+    .service-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.14);
+      border-radius: 20px; padding: 36px 32px;
+      transition: all 0.4s ease;
+      height: 100%; position: relative; overflow: hidden;
+      cursor: default;
+    }
+    .service-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover {
+      background: rgba(201,168,76,0.07);
+      border-color: rgba(201,168,76,0.35);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .service-icon {
+      width: 58px; height: 58px;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; color: var(--gold);
+      margin-bottom: 24px;
+      transition: all 0.4s;
+    }
+    .service-card:hover .service-icon {
+      background: var(--gold);
+      color: var(--black);
+    }
+    .service-title {
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--white); margin-bottom: 12px;
+    }
+    .service-desc { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.75; }
+    .service-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.78rem; font-weight: 700;
+      color: var(--gold); text-decoration: none;
+      margin-top: 22px; letter-spacing: 0.5px;
+      transition: gap 0.3s;
+    }
+    .service-link:hover { gap: 10px; color: var(--gold-light); }
+    .service-num {
+      position: absolute; bottom: 24px; right: 28px;
+      font-size: 4rem; font-weight: 800;
+      color: rgba(201,168,76,0.07); line-height: 1;
+      pointer-events: none; user-select: none;
+    }
+
+    /* ──────────────────────────────────────────────
+       WHY US
+    ────────────────────────────────────────────── */
+    #why { background: var(--white); }
+    .why-item {
+      display: flex; align-items: flex-start; gap: 20px;
+      padding: 28px; border-radius: 16px;
+      border: 1px solid #ebebeb;
+      transition: all 0.3s;
+      margin-bottom: 20px;
+    }
+    .why-item:hover {
+      border-color: var(--gold);
+      box-shadow: 0 8px 32px rgba(201,168,76,0.12);
+      transform: translateX(4px);
+    }
+    .why-num {
+      font-size: 2.2rem; font-weight: 800;
+      color: var(--gold-pale); line-height: 1;
+      min-width: 50px;
+    }
+    .why-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
+    .why-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.7; }
+    .why-visual img {
+      border-radius: 24px; width: 100%;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.1);
+    }
+    .why-badge-strip {
+      display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap;
+    }
+    .badge-pill {
+      background: var(--gold-pale); color: var(--gold);
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 50px;
+    }
+
+    /* ──────────────────────────────────────────────
+       PORTFOLIO / SHOWCASE
+    ────────────────────────────────────────────── */
+    #portfolio { background: var(--off-white); }
+    .portfolio-card {
+      border-radius: 20px; overflow: hidden;
+      position: relative; cursor: pointer;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    }
+    .portfolio-card img {
+      width: 100%; height: 260px; object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .portfolio-card:hover img { transform: scale(1.06); }
+    .portfolio-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(17,17,17,0.9) 100%);
+      opacity: 0; transition: opacity 0.4s;
+      display: flex; align-items: flex-end;
+      padding: 24px;
+    }
+    .portfolio-card:hover .portfolio-overlay { opacity: 1; }
+    .portfolio-overlay-content { color: var(--white); }
+    .portfolio-overlay-title { font-weight: 700; font-size: 1rem; }
+    .portfolio-overlay-tag {
+      font-size: 0.72rem; color: var(--gold);
+      font-weight: 600; letter-spacing: 1px;
+    }
+    .portfolio-label {
+      position: absolute; top: 16px; left: 16px;
+      background: var(--gold); color: var(--black);
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 50px;
+    }
+
+    /* ──────────────────────────────────────────────
+       PROCESS
+    ────────────────────────────────────────────── */
+    #process { background: var(--dark); position: relative; overflow: hidden; }
+    .process-line {
+      position: absolute; left: 50%; top: 160px; bottom: 80px;
+      width: 1px; background: rgba(201,168,76,0.2);
+      transform: translateX(-50%);
+    }
+    .process-step {
+      display: flex; gap: 24px; align-items: flex-start;
+      margin-bottom: 52px; position: relative;
+    }
+    .process-dot {
+      width: 44px; height: 44px; flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--dark);
+      border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 800; color: var(--gold);
+      position: relative; z-index: 2;
+    }
+    .process-content { padding-top: 6px; }
+    .process-title { font-weight: 700; color: var(--white); margin-bottom: 8px; }
+    .process-desc { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.75; }
+
+    /* ──────────────────────────────────────────────
+       TESTIMONIALS
+    ────────────────────────────────────────────── */
+    #testimonials { background: var(--white); }
+    .testi-card {
+      background: var(--white);
+      border: 1px solid #ebebeb;
+      border-radius: 20px; padding: 36px 32px;
+      transition: all 0.3s;
+      height: 100%; position: relative;
+    }
+    .testi-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 12px 48px rgba(201,168,76,0.12);
+      transform: translateY(-4px);
+    }
+    .testi-quote {
+      font-size: 3rem; line-height: 1;
+      color: var(--gold); font-family: Georgia, serif;
+      margin-bottom: 16px;
+    }
+    .testi-text {
+      font-size: 0.88rem; color: #444; line-height: 1.8;
+      font-style: italic; margin-bottom: 28px;
+    }
+    .testi-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      object-fit: cover; border: 2px solid var(--gold-pale);
+    }
+    .testi-name { font-weight: 700; font-size: 0.9rem; }
+    .testi-role { font-size: 0.75rem; color: var(--muted); }
+    .stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 8px; }
+    .testi-card-featured {
+      background: var(--dark);
+      border-color: rgba(201,168,76,0.3);
+    }
+    .testi-card-featured .testi-text { color: rgba(255,255,255,0.7); }
+    .testi-card-featured .testi-name { color: var(--white); }
+    .testi-card-featured .testi-role { color: var(--gold); }
+
+    /* ──────────────────────────────────────────────
+       FORM TESTIMONI
+    ────────────────────────────────────────────── */
+    .testimoni-form-section {
+      background: linear-gradient(135deg, var(--off-white) 0%, #fff 100%);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .testimoni-card-form {
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+      padding: 40px;
+      border: 1px solid #eee;
+    }
+    .testimoni-form-input,
+    .testimoni-form-textarea,
+    .testimoni-form-select {
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-family: var(--font);
+      font-size: 0.9rem;
+      width: 100%;
+      transition: all 0.3s;
+    }
+    .testimoni-form-input:focus,
+    .testimoni-form-textarea:focus,
+    .testimoni-form-select:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+    }
+    .rating-star {
+      font-size: 1.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #ddd;
+      display: inline-block;
+      margin-right: 5px;
+    }
+    .rating-star.active {
+      color: var(--gold);
+    }
+    .rating-star:hover {
+      transform: scale(1.1);
+    }
+    .btn-submit-testimoni {
+      background: var(--gold);
+      border: none;
+      border-radius: 50px;
+      padding: 12px 28px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+    }
+    .btn-submit-testimoni:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+    /* ──────────────────────────────────────────────
+       FAQ
+    ────────────────────────────────────────────── */
+    #faq { background: var(--off-white); }
+    .faq-item {
+      background: var(--white);
+      border: 1px solid #ebebeb;
+      border-radius: 14px; margin-bottom: 12px;
+      overflow: hidden; transition: border-color 0.3s;
+    }
+    .faq-item.open { border-color: var(--gold); }
+    .faq-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 26px; cursor: pointer;
+      user-select: none;
+    }
+    .faq-q { font-weight: 600; font-size: 0.92rem; flex: 1; padding-right: 16px; }
+    .faq-icon {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--gold-pale); color: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; flex-shrink: 0;
+      transition: all 0.3s;
+    }
+    .faq-item.open .faq-icon { background: var(--gold); color: var(--black); transform: rotate(45deg); }
+    .faq-body {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+    }
+    .faq-body-inner { padding: 0 26px 22px; font-size: 0.87rem; color: var(--muted); line-height: 1.8; }
+
+    /* ──────────────────────────────────────────────
+       PRICING
+    ────────────────────────────────────────────── */
+    #pricing { background: var(--dark); }
+    .pricing-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.14);
+      border-radius: 22px; padding: 40px 34px;
+      transition: all 0.3s; height: 100%;
+    }
+    .pricing-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-6px); }
+    .pricing-card.featured {
+      background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.06));
+      border-color: var(--gold);
+    }
+    .pricing-label {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .pricing-name { font-size: 1.2rem; font-weight: 700; color: var(--white); margin: 8px 0 4px; }
+    .pricing-price {
+      font-size: 2.6rem; font-weight: 800; color: var(--white);
+      line-height: 1; margin: 18px 0 4px;
+    }
+    .pricing-price small { font-size: 1rem; font-weight: 400; opacity: 0.5; }
+    .pricing-divider { border-color: rgba(255,255,255,0.08); margin: 24px 0; }
+    .pricing-feature {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.84rem; color: rgba(255,255,255,0.65);
+      margin-bottom: 12px;
+    }
+    .pricing-feature i { color: var(--gold); font-size: 0.75rem; }
+    .pricing-badge {
+      display: inline-block; background: var(--gold); color: var(--black);
+      font-size: 0.65rem; font-weight: 800; letter-spacing: 1px;
+      text-transform: uppercase; padding: 3px 10px; border-radius: 50px;
+      margin-left: 8px; vertical-align: middle;
+    }
+
+    /* ──────────────────────────────────────────────
+       TEAM
+    ────────────────────────────────────────────── */
+    #team { background: var(--white); }
+    .team-card {
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    .team-card:hover { transform: translateY(-6px); }
+    .team-img-wrap {
+      position: relative; display: inline-block;
+      margin-bottom: 20px;
+    }
+    .team-img-wrap img {
+      width: 130px; height: 130px;
+      border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--gold-pale);
+      transition: border-color 0.3s;
+    }
+    .team-card:hover .team-img-wrap img { border-color: var(--gold); }
+    .team-role-dot {
+      position: absolute; bottom: 6px; right: 6px;
+      width: 20px; height: 20px;
+      background: var(--gold); border-radius: 50%;
+      border: 2px solid white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.55rem; color: var(--black);
+    }
+    .team-name { font-weight: 700; font-size: 0.95rem; }
+    .team-pos { font-size: 0.78rem; color: var(--gold); font-weight: 600; margin-top: 2px; }
+    .team-desc { font-size: 0.8rem; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+    .team-socials { margin-top: 14px; display: flex; justify-content: center; gap: 10px; }
+    .team-socials a {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: #f0f0f0; color: #555;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; text-decoration: none;
+      transition: all 0.3s;
+    }
+    .team-socials a:hover { background: var(--gold); color: var(--black); }
+
+    /* ──────────────────────────────────────────────
+       CTA BAND
+    ────────────────────────────────────────────── */
+    #cta {
+      background: var(--gold);
+      padding: 80px 0;
+      position: relative; overflow: hidden;
+    }
+    #cta::before {
+      content: '';
+      position: absolute; top: -50%; right: -10%;
+      width: 60%; height: 200%;
+      background: rgba(255,255,255,0.07);
+      border-radius: 50%;
+    }
+    .cta-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; color: var(--black);
+      letter-spacing: -0.5px;
+    }
+    .cta-sub { color: rgba(0,0,0,0.6); font-size: 1rem; margin-top: 12px; }
+    .btn-dark {
+      background: var(--dark); color: var(--white);
+      font-weight: 700; font-size: 0.85rem;
+      letter-spacing: 1px; padding: 14px 32px;
+      border: none; border-radius: 50px;
+      text-decoration: none; display: inline-block;
+      transition: all 0.3s;
+    }
+    .btn-dark:hover {
+      background: var(--black);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      color: var(--white);
+    }
+
+    /* ──────────────────────────────────────────────
+       CONTACT
+    ────────────────────────────────────────────── */
+    #contact { background: var(--dark); }
+    .contact-info-item {
+      display: flex; align-items: flex-start; gap: 16px;
+      margin-bottom: 28px;
+    }
+    .contact-icon {
+      width: 46px; height: 46px; flex-shrink: 0;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: var(--gold);
+    }
+    .contact-label { font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+    .contact-value { font-weight: 600; color: var(--white); margin-top: 2px; }
+    .contact-form-wrap {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.14);
+      border-radius: 22px; padding: 40px 36px;
+    }
+    .form-control-dark {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; color: var(--white);
+      padding: 14px 18px; font-family: var(--font);
+      font-size: 0.87rem; width: 100%;
+      transition: border-color 0.3s;
+      margin-bottom: 16px;
+    }
+    .form-control-dark::placeholder { color: rgba(255,255,255,0.3); }
+    .form-control-dark:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.05);
+    }
+    textarea.form-control-dark { resize: vertical; min-height: 120px; }
+
+    /* ──────────────────────────────────────────────
+       FOOTER
+    ────────────────────────────────────────────── */
+    footer {
+      background: var(--black);
+      padding: 72px 0 0;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+    .footer-brand {
+      font-size: 1.6rem; font-weight: 800;
+      color: var(--white); letter-spacing: -0.5px;
+    }
+    .footer-brand span { color: var(--gold); }
+    .footer-desc { font-size: 0.83rem; color: rgba(255,255,255,0.45); line-height: 1.8; margin-top: 16px; max-width: 300px; }
+    .footer-socials { display: flex; gap: 10px; margin-top: 24px; }
+    .footer-socials a {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.25);
+      color: rgba(255,255,255,0.5);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; text-decoration: none;
+      transition: all 0.3s;
+    }
+    .footer-socials a:hover {
+      background: var(--gold); border-color: var(--gold);
+      color: var(--black);
+    }
+    .footer-heading { font-weight: 700; font-size: 0.85rem; color: var(--white); letter-spacing: 1px; margin-bottom: 20px; }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a {
+      font-size: 0.83rem; color: rgba(255,255,255,0.45);
+      text-decoration: none; transition: color 0.3s;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-links a::before {
+      content: '→'; font-size: 0.65rem; opacity: 0;
+      transform: translateX(-4px);
+      transition: all 0.3s;
+    }
+    .footer-links a:hover::before { opacity: 1; transform: translateX(0); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 22px 0; margin-top: 56px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+    .footer-copy span { color: var(--gold); }
+
+    /* ──────────────────────────────────────────────
+       MOBILE NAV MENU
+    ────────────────────────────────────────────── */
+    #mobile-menu {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(17,17,17,0.98);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 28px;
+      transform: translateX(100%);
+      transition: transform 0.4s ease;
+    }
+    #mobile-menu.open { transform: translateX(0); }
+    #mobile-menu a {
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--white); text-decoration: none;
+      letter-spacing: 1px; transition: color 0.3s;
+    }
+    #mobile-menu a:hover { color: var(--gold); }
+    .menu-close {
+      position: absolute; top: 28px; right: 28px;
+      background: none; border: none; cursor: pointer;
+      font-size: 1.5rem; color: var(--white);
+    }
+
+    /* ──────────────────────────────────────────────
+       MISC
+    ────────────────────────────────────────────── */
+    .back-to-top {
+      position: fixed; bottom: 28px; right: 28px;
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--gold); color: var(--black);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; text-decoration: none;
+      box-shadow: 0 6px 20px rgba(201,168,76,0.4);
+      opacity: 0; pointer-events: none;
+      transition: all 0.3s; z-index: 500;
+    }
+    .back-to-top.visible { opacity: 1; pointer-events: all; }
+    .back-to-top:hover { background: var(--gold-light); color: var(--black); transform: translateY(-2px); }
+
+    @media (max-width: 768px) {
+      section { padding: 70px 0; }
+      .hero-stats { gap: 20px; }
+      .hero-badge { left: 0; bottom: -16px; font-size: 1rem; padding: 12px 16px; }
+      .process-line { display: none; }
+      .about-tag { right: 0; top: 10px; }
+    }
+
+    .navbar {
+            backdrop-filter: blur(12px);
+            background-color: rgba(255,255,255,0.96);
+            box-shadow: 0 5px 20px rgba(236, 236, 236, 0.03);
+            transition: all 0.4s;
+            padding: 1rem 0;
+        }
+        .navbar.scrolled {
+            padding: 0.6rem 0;
+            background-color: rgba(14, 14, 14, 0.98);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #e2e0e0 40%, var(--gold) 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-link {
+            font-weight: 500;
+            color: #1e1e1e !important;
+            margin: 0 0.2rem;
+            transition: 0.3s;
+            position: relative;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--gold) !important;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--gold);
+            transition: 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+  </style>
+</head>
+<body>
+
+<!-- ────────────────────────────────────────────── NAVBAR -->
+
+<nav id="navbar">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a class="navbar-brand" href="#">NEXAURA<span style="color: #D4AF37;">.</span>Digital</a>
+    <div class="d-none d-lg-flex align-items-center gap-1">
+      <a href="#about"        class="nav-link-custom">Tentang</a>
+      <a href="#services"     class="nav-link-custom">Layanan</a>
+      <a href="#portfolio"    class="nav-link-custom">Portofolio</a>
+      <a href="#testimonials" class="nav-link-custom">Testimoni</a>
+      <a href="#pricing"      class="nav-link-custom">Paket</a>
+      <a href="#faq"          class="nav-link-custom">FAQ</a>
+      <a href="#contact"      class="btn-nav ms-2 text-decoration-none">Hubungi Kami</a>
+    </div>
+    <button class="navbar-toggler-custom d-lg-none" id="menuBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu">
+  <button class="menu-close" id="closeMenu"><i class="fa fa-times"></i></button>
+  <a href="#about"        class="mobile-nav-link">Tentang</a>
+  <a href="#services"     class="mobile-nav-link">Layanan</a>
+  <a href="#portfolio"    class="mobile-nav-link">Portofolio</a>
+  <a href="#testimonials" class="mobile-nav-link">Testimoni</a>
+  <a href="#pricing"      class="mobile-nav-link">Paket</a>
+  <a href="#faq"          class="mobile-nav-link">FAQ</a>
+  <a href="#contact"      class="mobile-nav-link">Kontak</a>
+</div>
+
+<!-- ────────────────────────────────────────────── HERO -->
+<section id="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-slash"></div>
+  <div class="hero-dots"></div>
+  <div class="container position-relative" style="z-index:2; padding-top: 120px; padding-bottom: 80px;">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <p class="hero-eyebrow" data-aos="fade-up" data-aos-duration="800">Solusi Digital Terpercaya</p>
+        <h1 class="hero-title" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">Wujudkan Bisnis <span class="accent">Digital</span> yang <span class="outline">Luar Biasa</span></h1>
+        <p class="hero-sub" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">Kami hadir untuk mentransformasi ide Anda menjadi solusi digital yang berdampak nyata — dari website elegan hingga layanan customer service profesional.</p>
+        <div class="d-flex gap-3 flex-wrap" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+          <a href="#services" class="btn-gold">Jelajahi Layanan</a>
+          <a href="#portfolio" class="btn-outline-gold">Lihat Portofolio</a>
+        </div>
+        <div class="hero-stats" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+          <div>
+            <div class="hero-stat-num">250+</div>
+            <div class="hero-stat-label">Proyek Selesai</div>
+          </div>
+          <div class="hero-divider"></div>
+          <div>
+            <div class="hero-stat-num">120+</div>
+            <div class="hero-stat-label">Klien Aktif</div>
+          </div>
+          <div class="hero-divider"></div>
+          <div>
+            <div class="hero-stat-num">6+</div>
+            <div class="hero-stat-label">Tahun Pengalaman</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 offset-lg-1">
+        <div class="hero-img-card" data-aos="fade-left" data-aos-duration="1000">
+          <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=700&q=80" alt="Team Nexaura Digital" />
+          <div class="hero-badge">
+            <small>Kepuasan</small>
+            98%
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────────────────────── TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span><i class="fa fa-globe"></i> Website Development</span>
+    <span><i class="fa fa-headset"></i> Customer Service</span>
+    <span><i class="fa fa-palette"></i> UI/UX Design</span>
+    <span><i class="fa fa-chart-line"></i> Digital Marketing</span>
+    <span><i class="fa fa-mobile-alt"></i> Mobile App</span>
+    <span><i class="fa fa-robot"></i> Chatbot AI</span>
+    <span><i class="fa fa-globe"></i> Website Development</span>
+    <span><i class="fa fa-headset"></i> Customer Service</span>
+    <span><i class="fa fa-palette"></i> UI/UX Design</span>
+    <span><i class="fa fa-chart-line"></i> Digital Marketing</span>
+    <span><i class="fa fa-mobile-alt"></i> Mobile App</span>
+    <span><i class="fa fa-robot"></i> Chatbot AI</span>
+  </div>
+</div>
+
+<!-- ────────────────────────────────────────────── ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-5">
+        <div class="about-img-wrap" data-aos="fade-right" data-aos-duration="800">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=700&q=80" alt="Tim Nexaura Digital" />
+          <div class="about-tag"><i class="fa fa-award me-2"></i>Est. 2018</div>
+        </div>
+      </div>
+      <div class="col-lg-6 offset-lg-1">
+        <p class="section-eyebrow" data-aos="fade-up" data-aos-duration="800">Profil Perusahaan</p>
+        <h2 class="section-title" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">Kami Adalah Mitra Digital <br>Terbaik Anda</h2>
+        <div class="gold-rule" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="150"></div>
+        <p class="section-sub" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">Nexaura Digital adalah perusahaan layanan digital yang berdiri sejak 2018 di Surabaya, Indonesia. Kami berkomitmen menghadirkan solusi teknologi berkualitas tinggi untuk bisnis dari berbagai skala — dari UMKM hingga enterprise.</p>
+        <div class="mt-4">
+          <div class="about-feature" data-aos="fade-up" data-aos-duration="600" data-aos-delay="250">
+            <div class="about-feature-icon"><i class="fa fa-bullseye"></i></div>
+            <div>
+              <div class="about-feature-title">Misi Kami</div>
+              <div class="about-feature-desc">Membantu setiap bisnis bertumbuh melalui solusi digital yang inovatif, relevan, dan terukur.</div>
+            </div>
+          </div>
+          <div class="about-feature" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
+            <div class="about-feature-icon"><i class="fa fa-eye"></i></div>
+            <div>
+              <div class="about-feature-title">Visi Kami</div>
+              <div class="about-feature-desc">Menjadi perusahaan layanan digital paling dipercaya di Indonesia pada 2030.</div>
+            </div>
+          </div>
+          <div class="about-feature" data-aos="fade-up" data-aos-duration="600" data-aos-delay="350">
+            <div class="about-feature-icon"><i class="fa fa-users"></i></div>
+            <div>
+              <div class="about-feature-title">Tim Profesional</div>
+              <div class="about-feature-desc">Lebih dari 25 profesional terlatih siap menangani proyek digital Anda dari hulu ke hilir.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────────────────────── SERVICES -->
+<section id="services">
+  <div class="services-dots"></div>
+  <div class="container position-relative" style="z-index:2">
+    <div class="row mb-5">
+      <div class="col-lg-7">
+        <p class="section-eyebrow" data-aos="fade-up" data-aos-duration="800">Apa yang Kami Tawarkan</p>
+        <h2 class="section-title section-title-white" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">Layanan Digital <br>Lengkap & Terintegrasi</h2>
+        <p class="section-sub" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">Dari konsep hingga eksekusi, kami menyediakan ekosistem layanan digital yang komprehensif untuk akselerasi bisnis Anda.</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-xl-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="0">
+        <div class="service-card">
+          <div class="service-icon"><i class="fa fa-code"></i></div>
+          <div class="service-title">Pembuatan Website</div>
+          <div class="service-desc">Kami merancang dan membangun website profesional, responsif, dan SEO-friendly yang mencerminkan identitas brand Anda secara sempurna.</div>
+          <a href="#contact" class="service-link">Mulai Proyek <i class="fa fa-arrow-right"></i></a>
+          <div class="service-num">01</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
+        <div class="service-card">
+          <div class="service-icon"><i class="fa fa-headset"></i></div>
+          <div class="service-title">Jasa Customer Service</div>
+          <div class="service-desc">Tim CS kami yang terlatih siap melayani pelanggan Anda 24/7 melalui berbagai kanal komunikasi dengan standar pelayanan terbaik.</div>
+          <a href="#contact" class="service-link">Mulai Proyek <i class="fa fa-arrow-right"></i></a>
+          <div class="service-num">02</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
+        <div class="service-card">
+          <div class="service-icon"><i class="fa fa-palette"></i></div>
+          <div class="service-title">UI/UX Design</div>
+          <div class="service-desc">Desain antarmuka yang intuitif, estetis, dan berpusat pada pengguna untuk pengalaman digital yang tak terlupakan.</div>
+          <a href="#contact" class="service-link">Mulai Proyek <i class="fa fa-arrow-right"></i></a>
+          <div class="service-num">03</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
+        <div class="service-card">
+          <div class="service-icon"><i class="fa fa-chart-line"></i></div>
+          <div class="service-title">Digital Marketing</div>
+          <div class="service-desc">Strategi pemasaran digital berbasis data — dari SEO, SEM, social media marketing hingga email marketing yang konversi tinggi.</div>
+          <a href="#contact" class="service-link">Mulai Proyek <i class="fa fa-arrow-right"></i></a>
+          <div class="service-num">04</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="400">
+        <div class="service-card">
+          <div class="service-icon"><i class="fa fa-mobile-alt"></i></div>
+          <div class="service-title">Mobile App Development</div>
+          <div class="service-desc">Aplikasi mobile iOS dan Android yang powerful, scalable, dan memberikan pengalaman pengguna terbaik di ujung jari mereka.</div>
+          <a href="#contact" class="service-link">Mulai Proyek <i class="fa fa-arrow-right"></i></a>
+          <div class="service-num">05</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="500">
+        <div class="service-card">
+          <div class="service-icon"><i class="fa fa-robot"></i></div>
+          <div class="service-title">Chatbot & Otomasi AI</div>
+          <div class="service-desc">Integrasikan kecerdasan buatan ke dalam bisnis Anda dengan chatbot cerdas dan sistem otomasi yang menghemat waktu dan biaya operasional.</div>
+          <a href="#contact" class="service-link">Mulai Proyek <i class="fa fa-arrow-right"></i></a>
+          <div class="service-num">06</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────────────────────── WHY US -->
+<section id="why">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <p class="section-eyebrow" data-aos="fade-up" data-aos-duration="800">Mengapa Memilih Kami</p>
+        <h2 class="section-title" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">Lebih dari Sekedar Vendor — Kami Mitra Bisnis Anda</h2>
+        <div class="gold-rule" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="150"></div>
+        <div class="mt-4">
+          <div class="why-item" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
+            <div class="why-num">01</div>
+            <div>
+              <div class="why-title">Berpengalaman & Bersertifikat</div>
+              <div class="why-desc">Tim kami terdiri dari para profesional bersertifikat Google, Meta, dan berbagai platform terkemuka dengan pengalaman lebih dari 6 tahun.</div>
+            </div>
+          </div>
+          <div class="why-item" data-aos="fade-up" data-aos-duration="600" data-aos-delay="250">
+            <div class="why-num">02</div>
+            <div>
+              <div class="why-title">Garansi Kepuasan 100%</div>
+              <div class="why-desc">Setiap proyek dilindungi garansi revisi unlimited selama masa pengerjaan. Kami tidak berhenti sampai Anda benar-benar puas.</div>
+            </div>
+          </div>
+          <div class="why-item" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
+            <div class="why-num">03</div>
+            <div>
+              <div class="why-title">Harga Transparan & Kompetitif</div>
+              <div class="why-desc">Tidak ada biaya tersembunyi. Anda mendapat penawaran detail sejak awal sehingga bisa merencanakan anggaran dengan tenang.</div>
+            </div>
+          </div>
+          <div class="why-item" data-aos="fade-up" data-aos-duration="600" data-aos-delay="350">
+            <div class="why-num">04</div>
+            <div>
+              <div class="why-title">Support Purna Jual 24/7</div>
+              <div class="why-desc">Hubungi tim support kami kapan saja. Kami memastikan produk digital Anda selalu berjalan optimal tanpa gangguan.</div>
+            </div>
+          </div>
+        </div>
+        <div class="why-badge-strip" data-aos="fade-up" data-aos-duration="600" data-aos-delay="400">
+          <span class="badge-pill">ISO 9001 Certified</span>
+          <span class="badge-pill">Google Partner</span>
+          <span class="badge-pill">Meta Business</span>
+          <span class="badge-pill">5★ Rating</span>
+        </div>
+      </div>
+      <div class="col-lg-5 offset-lg-1">
+        <div class="why-visual" data-aos="fade-left" data-aos-duration="1000">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=700&q=80" alt="Kolaborasi Tim" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────────────────────── PORTFOLIO -->
+<section id="portfolio">
+  <div class="container">
+    <div class="row mb-5 align-items-end">
+      <div class="col-lg-7">
+        <p class="section-eyebrow" data-aos="fade-up" data-aos-duration="800">Portofolio Kami</p>
+        <h2 class="section-title" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">Karya yang Berbicara Sendiri</h2>
+        <p class="section-sub" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">Setiap proyek adalah cerita sukses klien kami. Lihat bagaimana kami mewujudkan visi menjadi kenyataan.</p>
+      </div>
+      <div class="col-lg-5 text-lg-end" data-aos="fade-left" data-aos-duration="800" data-aos-delay="300">
+        <a href="#contact" class="btn-gold">Diskusikan Proyek Anda</a>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="0">
+        <div class="portfolio-card">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80" alt="E-Commerce Project" />
+          <span class="portfolio-label">E-Commerce</span>
+          <div class="portfolio-overlay">
+            <div class="portfolio-overlay-content">
+              <div class="portfolio-overlay-tag">Website Development</div>
+              <div class="portfolio-overlay-title">Toko Online Fashion Premium</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
+        <div class="portfolio-card">
+          <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&q=80" alt="App UI" />
+          <span class="portfolio-label">Mobile App</span>
+          <div class="portfolio-overlay">
+            <div class="portfolio-overlay-content">
+              <div class="portfolio-overlay-tag">UI/UX & Development</div>
+              <div class="portfolio-overlay-title">Aplikasi Manajemen Keuangan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
+        <div class="portfolio-card">
+          <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=600&q=80" alt="Digital Marketing" />
+          <span class="portfolio-label">Marketing</span>
+          <div class="portfolio-overlay">
+            <div class="portfolio-overlay-content">
+              <div class="portfolio-overlay-tag">Digital Marketing</div>
+              <div class="portfolio-overlay-title">Kampanye Sosial Media F&B</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
+        <div class="portfolio-card">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80" alt="Healthcare" />
+          <span class="portfolio-label">Website</span>
+          <div class="portfolio-overlay">
+            <div class="portfolio-overlay-content">
+              <div class="portfolio-overlay-tag">Website Development</div>
+              <div class="portfolio-overlay-title">Portal Kesehatan Klinik Digital</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="400">
+        <div class="portfolio-card">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80" alt="CS Project" />
+          <span class="portfolio-label">CS Solution</span>
+          <div class="portfolio-overlay">
+            <div class="portfolio-overlay-content">
+              <div class="portfolio-overlay-tag">Customer Service</div>
+              <div class="portfolio-overlay-title">Outsourcing CS Marketplace</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="500">
+        <div class="portfolio-card">
+          <img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&q=80" alt="AI Chatbot" />
+          <span class="portfolio-label">AI / Chatbot</span>
+          <div class="portfolio-overlay">
+            <div class="portfolio-overlay-content">
+              <div class="portfolio-overlay-tag">AI Integration</div>
+              <div class="portfolio-overlay-title">Chatbot Layanan Perbankan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────────────────────── PROCESS -->
+<section id="process">
+  <div class="container position-relative" style="z-index:2">
+    <div class="row mb-5">
+      <div class="col-lg-7 mx-auto text-center">
+        <p class="section-eyebrow justify-content-center" data-aos="fade-up" data-aos-duration="800">Cara Kerja Kami</p>
+        <h2 class="section-title section-title-white" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">Proses Sederhana, <br>Hasil Luar Biasa</h2>
+        <p class="section-sub" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">Kami memastikan setiap tahap dikerjakan dengan transparansi dan komunikasi yang terbuka bersama Anda.</p>
+      </div>
+    </div>
+    <div class="row g-0">
+      <div class="col-lg-5 offset-lg-1">
+        <div class="process-step" data-aos="fade-up" data-aos-duration="600" data-aos-delay="0">
+          <div class="process-dot">01</div>
+          <div class="process-content">
+            <div class="process-title">Konsultasi & Discovery</div>
+            <div class="process-desc">Kami mendengarkan kebutuhan bisnis Anda secara mendalam, menganalisis goals, target audiens, dan tantangan yang dihadapi.</div>
+          </div>
+        </div>
+        <div class="process-step" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
+          <div class="process-dot">02</div>
+          <div class="process-content">
+            <div class="process-title">Perencanaan & Strategi</div>
+            <div class="process-desc">Tim kami menyusun rencana proyek yang detail, termasuk timeline, milestone, dan estimasi biaya yang transparan.</div>
+          </div>
+        </div>
+        <div class="process-step" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
+          <div class="process-dot">03</div>
+          <div class="process-content">
+            <div class="process-title">Desain & Development</div>
+            <div class="process-desc">Eksekusi dilakukan oleh tim ahli dengan standar kualitas tinggi. Update progress dilakukan secara berkala kepada Anda.</div>
+          </div>
+        </div>
+        <div class="process-step" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
+          <div class="process-dot">04</div>
+          <div class="process-content">
+            <div class="process-title">Review & Revisi</div>
+            <div class="process-desc">Anda diberi kesempatan untuk mereview hasil kerja dan memberikan masukan. Kami memastikan semua sesuai ekspektasi.</div>
+          </div>
+        </div>
+        <div class="process-step" data-aos="fade-up" data-aos-duration="600" data-aos-delay="400">
+          <div class="process-dot">05</div>
+          <div class="process-content">
+            <div class="process-title">Launch & Support</div>
+            <div class="process-desc">Setelah proyek diluncurkan, kami tetap memberikan dukungan teknis dan monitoring performa untuk keberhasilan jangka panjang Anda.</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 offset-lg-1 d-flex align-items-center">
+        <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=600&q=80" alt="Process" style="border-radius:20px; width:100%; box-shadow: 0 30px 70px rgba(0,0,0,0.5);" data-aos="fade-left" data-aos-duration="1000" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────────────────────── TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="row mb-5 align-items-end">
+      <div class="col-lg-7">
+        <p class="section-eyebrow" data-aos="fade-up" data-aos-duration="800">Kata Mereka</p>
+        <h2 class="section-title" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">Kepercayaan Klien adalah <br>Aset Terbesar Kami</h2>
+      </div>
+      <div class="col-lg-5" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
+        <div class="d-flex gap-3 justify-content-lg-end align-items-center">
+          <div>
+            <div style="font-size: 2.5rem; font-weight: 800; color: var(--gold); line-height:1;">4.9</div>
+            <div style="font-size:0.75rem; color:var(--muted);">Rating Rata-rata</div>
+          </div>
+          <div style="color: var(--gold); font-size: 1.2rem;">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="0">
+        <div class="testi-card">
+          <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+          <div class="testi-quote">"</div>
+          <div class="testi-text">Nexaura Digital benar-benar mengubah cara bisnis saya beroperasi secara online. Website yang mereka bangun sangat profesional dan konversinya meningkat drastis dalam 3 bulan pertama.</div>
+          <div class="d-flex align-items-center gap-3 mt-3">
+            <img src="https://png.pngtree.com/png-clipart/20250219/original/pngtree-elegant-black-gold-profile-icon-png-image_20471295.png" class="testi-avatar" alt="Avatar" />
+            <div>
+              <div class="testi-name">Budi Santoso</div>
+              <div class="testi-role">CEO, PT Mandiri Sejahtera</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
+        <div class="testi-card testi-card-featured">
+          <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+          <div class="testi-quote" style="color:var(--gold)">"</div>
+          <div class="testi-text">Layanan CS outsourcing mereka luar biasa. Pelanggan kami semakin puas dan komplain berkurang 70%. Tim Nexaura sangat responsif dan profesional!</div>
+          <div class="d-flex align-items-center gap-3 mt-3">
+            <img src="https://png.pngtree.com/png-clipart/20250219/original/pngtree-elegant-black-gold-profile-icon-png-image_20471295.png" class="testi-avatar" alt="Avatar" />
+            <div>
+              <div class="testi-name">Dewi Rahayu</div>
+              <div class="testi-role">Owner, Toko Batik Nusantara</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
+        <div class="testi-card">
+          <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-alt"></i></div>
+          <div class="testi-quote">"</div>
+          <div class="testi-text">Proses kerjanya sangat transparan dan komunikasi berjalan lancar. Aplikasi mobile yang dibuat sesuai ekspektasi dan selesai tepat waktu. Pasti akan repeat order!</div>
+          <div class="d-flex align-items-center gap-3 mt-3">
+            <img src="https://png.pngtree.com/png-clipart/20250219/original/pngtree-elegant-black-gold-profile-icon-png-image_20471295.png" class="testi-avatar" alt="Avatar" />
+            <div>
+              <div class="testi-name">Reza Firmansyah</div>
+              <div class="testi-role">Founder, StartupKita.id</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
+        <div class="testi-card testi-card-featured">
+          <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+          <div class="testi-quote">"</div>
+          <div class="testi-text">Desain UI/UX dari Nexaura beda banget. Mereka benar-benar paham bagaimana user berinteraksi. Bounce rate website kami turun 40% setelah redesign!</div>
+          <div class="d-flex align-items-center gap-3 mt-3">
+            <img src="https://png.pngtree.com/png-clipart/20250219/original/pngtree-elegant-black-gold-profile-icon-png-image_20471295.png" class="testi-avatar" alt="Avatar" />
+            <div>
+              <div class="testi-name">Sari Kusuma</div>
+              <div class="testi-role">Marketing Manager, Klinik Sehat</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="400">
+        <div class="testi-card">
+          <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+          <div class="testi-quote">"</div>
+          <div class="testi-text">Budget terbatas tapi hasilnya tidak murahan. Nexaura Digital memberikan value terbaik. Digital marketing kami sekarang menghasilkan 5x ROI lebih dari sebelumnya.</div>
+          <div class="d-flex align-items-center gap-3 mt-3">
+            <img src="https://png.pngtree.com/png-clipart/20250219/original/pngtree-elegant-black-gold-profile-icon-png-image_20471295.png" class="testi-avatar" alt="Avatar" />
+            <div>
+              <div class="testi-name">Andi Prasetyo</div>
+              <div class="testi-role">Direktur, CV Maju Bersama</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-duration="600" data-aos-delay="500">
+        <div class="testi-card testi-card-featured">
+          <div class="stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+          <div class="testi-quote">"</div>
+          <div class="testi-text">Chatbot yang mereka buat sangat cerdas dan terasa natural. Customers kami bahkan tidak sadar sedang berbicara dengan bot. Sales conversion naik signifikan!</div>
+          <div class="d-flex align-items-center gap-3 mt-3">
+            <img src="https://png.pngtree.com/png-clipart/20250219/original/pngtree-elegant-black-gold-profile-icon-png-image_20471295.png" class="testi-avatar" alt="Avatar" />
+            <div>
+              <div class="testi-name">Nina Wulandari</div>
+              <div class="testi-role">COO, Belanja Hemat App</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────────────────────── FORM TESTIMONI (KIRIM KE TELEGRAM) -->
+<section class="testimoni-form-section" id="form-testimoni">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="testimoni-card-form text-center" data-aos="fade-up">
+          <p class="section-eyebrow justify-content-center">Bagikan Pengalaman Anda</p>
+          <h2 class="section-title">Testimoni</h2>
+          <div class="gold-rule mx-auto"></div>
+          <p class="section-sub mb-4">Testimoni Anda akan langsung dikirim ke Telegram developer. Kami akan menambahkannya secara manual ke halaman ini.</p>
+          
+          <form id="testimoniTeleForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <input type="text" class="testimoni-form-input" id="testiNama" placeholder="Nama Lengkap *" required>
+              </div>
+              <div class="col-md-6">
+                <input type="text" class="testimoni-form-input" id="testiRole" placeholder="Posisi / Perusahaan (contoh: CEO, PT Maju) *" required>
+              </div>
+              <div class="col-12">
+                <textarea class="testimoni-form-textarea" id="testiPesan" rows="4" placeholder="Tulis testimoni Anda di sini... *" required></textarea>
+              </div>
+              <div class="col-md-6">
+                <label class="mb-2 fw-semibold">Rating Anda</label>
+                <div id="ratingStars">
+                  <span class="rating-star" data-rating="1">★</span>
+                  <span class="rating-star" data-rating="2">★</span>
+                  <span class="rating-star" data-rating="3">★</span>
+                  <span class="rating-star" data-rating="4">★</span>
+                  <span class="rating-star" data-rating="5">★</span>
+                </div>
+                <input type="hidden" id="testiRating" value="5">
+              </div>
+              <div class="col-md-6">
+                <label class="mb-2 fw-semibold">Layanan yang digunakan (opsional)</label>
+                <select class="testimoni-form-select" id="testiLayanan">
+                  <option value="">Pilih Layanan</option>
+                  <option>Pembuatan Website</option>
+                  <option>Jasa Customer Service</option>
+                  <option>UI/UX Design</option>
+                  <option>Digital Marketing</option>
+                  <option>Mobile App</option>
+                  <option>Chatbot AI</option>
+                </select>
+              </div>
+              <div class="col-12 mt-3">
+                <button type="submit" class="btn-submit-testimoni" id="btnKirimTesti">
+                  <i class="fab fa-telegram me-2"></i> Kirim Testimoni
+                </button>
+              </div>
+              <div class="col-12">
+                <div id="notifTestimoni" style="font-size:0.8rem; margin-top:10px;"></div>
+              </div>
+            </div>
+          </form>
+          <p class="mt-3 text-muted small"><i class="fa fa-info-circle"></i> Testimoni akan diverifikasi developer sebelum ditampilkan secara manual di halaman ini.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────────────────────── PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="row mb-5 text-center">
+      <div class="col-lg-7 mx-auto">
+        <p class="section-eyebrow justify-content-center" data-aos="fade-up" data-aos-duration="800">Paket Harga</p>
+        <h2 class="section-title section-title-white" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">Investasi yang Sepadan <br>untuk Bisnis Anda</h2>
+        <p class="section-sub" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">Pilih paket yang paling sesuai dengan kebutuhan dan anggaran bisnis Anda. Semua paket sudah termasuk support purna jual.</p>
+      </div>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-6 col-lg-4" data-aos="flip-left" data-aos-duration="800" data-aos-delay="0">
+        <div class="pricing-card">
+          <div class="pricing-label">Starter</div>
+          <div class="pricing-name">Paket Basic</div>
+          <div class="pricing-price">Rp 3 jt<small>/proyek</small></div>
+          <hr class="pricing-divider" />
+          <div class="pricing-feature"><i class="fa fa-check-circle"></i> Landing Page 1 halaman</div>
+          <div class="pricing-feature"><i class="fa fa-check-circle"></i> Domain & Hosting 1 tahun</div>
+          <div class="pricing-feature"><i class="fa fa-check-circle"></i> Desain Responsif</div>
+          <div class="pricing-feature"><i class="fa fa-check-circle"></i> SEO Basic</div>
+          <div class="pricing-feature"><i class="fa fa-check-circle"></i> 3x Revisi</div>
+          <div class="pricing-feature" style="opacity:0.3"><i class="fa fa-times-circle"></i> E-Commerce System</div>
+          <div class="pricing-feature" style="opacity:0.3"><i class="fa fa-times-circle"></i> Custom Dashboard</div>
+          <div class="mt-4">
+            <a href="#contact" class="btn-outline-gold w-100 text-center">Pilih Paket</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="flip-up" data-aos-duration="800" data-aos-delay="150">
+        <div class="pricing-card featured">
+          <div class="pricing-label">Most Popular <span class="pricing-badge">Terlaris</span></div>
+          <div class="pricing-name">Paket Professional</div>
+          <div class="pricing-price">Rp 8 jt<small>/proyek</small></div>
+          <hr class="pricing-divider" />
+          <div class="pricing-feature"><i class="fa fa-check-circle"></i> Website Multi-halaman</div>
+          <div class="pricing-feature"><i class="fa fa-check-circle"></i> Domain & Hosting 1 tahun</div>
+          <div class="pricing-feature"><i class="fa fa-check-circle"></i> Desain Responsif Premium</div>
+          <div class="pricing-feature"><i class="fa fa-check-circle"></i> SEO Advanced</div>
+          <div class="pricing-feature"><i class="fa fa-check-circle"></i> Unlimited Revisi</div>
+          <div class="pricing-feature"><i class="fa fa-check-circle"></i> E-Commerce System</div>
+          <div class="pricing-feature" style="opacity:0.3"><i class="fa fa-times-circle"></i> Custom Dashboard</div>
+          <div class="mt-4">
+            <a href="#contact" class="btn-gold w-100 text-center">Pilih Paket</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="flip-right" data-aos-duration="800" data-aos-delay="300">
+        <div class="pricing-card">
+          <div class="pricing-label">Enterprise</div>
+          <div class="pricing-name">Paket Enterprise</div>
+          <div class="pricing-price">Custom<small> harga</small></div>
+          <hr class="pricing-divider" />
+          <div class="pricing-feature"><i class="fa fa-check-circle"></i> Website Enterprise</div>
+          <div class="pricing-feature"><i class="fa fa-check-circle"></i> Dedicated Server</div>
+          <div class="pricing-feature"><i class="fa fa-check-circle"></i> Custom Design System</div>
+          <div class="pricing-feature"><i class="fa fa-check-circle"></i> SEO Enterprise</div>
+          <div class="pricing-feature"><i class="fa fa-check-circle"></i> Unlimited Revisi</div>
+          <div class="pricing-feature"><i class="fa fa-check-circle"></i> E-Commerce + CRM</div>
+          <div class="pricing-feature"><i class="fa fa-check-circle"></i> Custom Dashboard & API</div>
+          <div class="mt-4">
+            <a href="#contact" class="btn-outline-gold w-100 text-center">Konsultasi Gratis</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────────────────────── TEAM -->
+<section id="team">
+  <div class="container">
+    <div class="row mb-5 text-center">
+      <div class="col-lg-7 mx-auto">
+        <p class="section-eyebrow justify-content-center" data-aos="fade-up" data-aos-duration="800">Tim Kami</p>
+        <h2 class="section-title" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">Orang-Orang Terbaik di Belakang Layar</h2>
+      </div>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-6 col-md-4 col-lg-2" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="0">
+        <div class="team-card">
+          <div class="team-img-wrap">
+            <img src="https://i.pravatar.cc/150?img=59" alt="Fajar" />
+            <div class="team-role-dot"><i class="fa fa-crown" style="font-size:0.45rem"></i></div>
+          </div>
+          <div class="team-name">Fajar Nugroho</div>
+          <div class="team-pos">CEO & Founder</div>
+          <div class="team-socials">
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="100">
+        <div class="team-card">
+          <div class="team-img-wrap">
+            <img src="https://i.pravatar.cc/150?img=47" alt="Melani" />
+            <div class="team-role-dot"><i class="fa fa-code" style="font-size:0.4rem"></i></div>
+          </div>
+          <div class="team-name">Melani Putri</div>
+          <div class="team-pos">Lead Developer</div>
+          <div class="team-socials">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="200">
+        <div class="team-card">
+          <div class="team-img-wrap">
+            <img src="https://i.pravatar.cc/150?img=67" alt="Rizal" />
+            <div class="team-role-dot"><i class="fa fa-palette" style="font-size:0.4rem"></i></div>
+          </div>
+          <div class="team-name">Rizal Hasan</div>
+          <div class="team-pos">UI/UX Designer</div>
+          <div class="team-socials">
+            <a href="#"><i class="fab fa-dribbble"></i></a>
+            <a href="#"><i class="fab fa-behance"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="300">
+        <div class="team-card">
+          <div class="team-img-wrap">
+            <img src="https://i.pravatar.cc/150?img=32" alt="Ayu" />
+            <div class="team-role-dot"><i class="fa fa-chart-bar" style="font-size:0.4rem"></i></div>
+          </div>
+          <div class="team-name">Ayu Lestari</div>
+          <div class="team-pos">Digital Marketer</div>
+          <div class="team-socials">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="400">
+        <div class="team-card">
+          <div class="team-img-wrap">
+            <img src="https://i.pravatar.cc/150?img=52" alt="Hendra" />
+            <div class="team-role-dot"><i class="fa fa-headset" style="font-size:0.38rem"></i></div>
+          </div>
+          <div class="team-name">Hendra Wijaya</div>
+          <div class="team-pos">CS Manager</div>
+          <div class="team-socials">
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────────────────────── FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="row gy-5 align-items-start">
+      <div class="col-lg-4">
+        <p class="section-eyebrow" data-aos="fade-up" data-aos-duration="800">Pertanyaan Umum</p>
+        <h2 class="section-title" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">Ada yang Ingin Anda Tanyakan?</h2>
+        <div class="gold-rule" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="150"></div>
+        <p class="section-sub" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">Jika pertanyaan Anda tidak ada di sini, jangan ragu untuk menghubungi tim kami langsung.</p>
+        <a href="#contact" class="btn-gold mt-3 d-inline-block" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">Hubungi Kami</a>
+      </div>
+      <div class="col-lg-7 offset-lg-1">
+        <div class="faq-item" data-faq data-aos="fade-up" data-aos-duration="600" data-aos-delay="0">
+          <div class="faq-header">
+            <div class="faq-q">Berapa lama proses pembuatan website?</div>
+            <div class="faq-icon"><i class="fa fa-plus"></i></div>
+          </div>
+          <div class="faq-body"><div class="faq-body-inner">Waktu pengerjaan bervariasi tergantung kompleksitas proyek. Landing page sederhana bisa selesai dalam 3–5 hari kerja, website multi-halaman membutuhkan 2–3 minggu, sementara proyek enterprise bisa memakan waktu 1–2 bulan. Kami selalu memberikan estimasi timeline yang realistis sejak awal konsultasi.</div></div>
+        </div>
+        <div class="faq-item" data-faq data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
+          <div class="faq-header">
+            <div class="faq-q">Apakah ada garansi setelah proyek selesai?</div>
+            <div class="faq-icon"><i class="fa fa-plus"></i></div>
+          </div>
+          <div class="faq-body"><div class="faq-body-inner">Ya! Semua produk kami dilengkapi garansi bug-free selama 3 bulan setelah launch. Apabila ditemukan error atau bug yang disebabkan oleh pekerjaan kami, akan kami perbaiki tanpa biaya tambahan. Kami juga menyediakan layanan maintenance bulanan opsional untuk pemeliharaan jangka panjang.</div></div>
+        </div>
+        <div class="faq-item" data-faq data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
+          <div class="faq-header">
+            <div class="faq-q">Metode pembayaran apa yang diterima?</div>
+            <div class="faq-icon"><i class="fa fa-plus"></i></div>
+          </div>
+          <div class="faq-body"><div class="faq-body-inner">Kami menerima transfer bank (BCA, BRI, Mandiri, BNI), pembayaran via QRIS, serta kartu kredit. Untuk proyek di atas Rp 5 juta, kami menawarkan skema pembayaran bertahap: 50% di awal, 25% saat progress 70%, dan 25% setelah selesai dan diapprove oleh klien.</div></div>
+        </div>
+        <div class="faq-item" data-faq data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
+          <div class="faq-header">
+            <div class="faq-q">Apakah saya bisa meminta revisi setelah proyek selesai?</div>
+            <div class="faq-icon"><i class="fa fa-plus"></i></div>
+          </div>
+          <div class="faq-body"><div class="faq-body-inner">Tentu! Paket Basic mendapat 3x revisi, sementara Paket Professional dan Enterprise mendapat revisi tidak terbatas selama masa pengerjaan. Revisi di luar scope proyek awal atau setelah approval final akan dikenakan biaya tambahan sesuai kesepakatan.</div></div>
+        </div>
+        <div class="faq-item" data-faq data-aos="fade-up" data-aos-duration="600" data-aos-delay="400">
+          <div class="faq-header">
+            <div class="faq-q">Apakah layanan CS bisa digunakan untuk bisnis skala kecil?</div>
+            <div class="faq-icon"><i class="fa fa-plus"></i></div>
+          </div>
+          <div class="faq-body"><div class="faq-body-inner">Absolut! Layanan CS kami tersedia untuk semua skala bisnis, dari UMKM hingga enterprise. Kami bahkan menyediakan paket CS part-time yang sangat terjangkau untuk bisnis yang baru berkembang. Konsultasikan kebutuhan Anda dan kami akan carikan solusi terbaik sesuai anggaran.</div></div>
+        </div>
+        <div class="faq-item" data-faq data-aos="fade-up" data-aos-duration="600" data-aos-delay="500">
+          <div class="faq-header">
+            <div class="faq-q">Bagaimana cara memulai bekerja sama dengan Nexaura Digital?</div>
+            <div class="faq-icon"><i class="fa fa-plus"></i></div>
+          </div>
+          <div class="faq-body"><div class="faq-body-inner">Sangat mudah! Hubungi kami melalui form kontak di halaman ini, WhatsApp, atau email. Tim kami akan merespons dalam 1×24 jam untuk menjadwalkan sesi konsultasi gratis. Setelah kebutuhan Anda terpetakan, kami akan mengirimkan proposal dan penawaran harga yang detail.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────────────────────── CTA -->
+<section id="cta">
+  <div class="container position-relative" style="z-index:2">
+    <div class="row align-items-center gy-4">
+      <div class="col-lg-7">
+        <h2 class="cta-title" data-aos="fade-up" data-aos-duration="800">Siap Membawa Bisnis Anda<br>ke Level Berikutnya?</h2>
+        <p class="cta-sub" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">Konsultasi pertama gratis. Tidak ada komitmen. Hanya solusi nyata.</p>
+      </div>
+      <div class="col-lg-5 text-lg-end" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
+        <div class="d-flex gap-3 flex-wrap justify-content-lg-end">
+          <a href="#contact" class="btn-dark">Mulai Konsultasi</a>
+          <a href="https://wa.me/6281234567890" target="_blank" class="btn-outline-gold" style="border-color: var(--black); color: var(--black);">
+            <i class="fab fa-whatsapp me-2"></i>WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────────────────────── CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="row gy-5 align-items-start">
+      <div class="col-lg-5">
+        <p class="section-eyebrow" data-aos="fade-up" data-aos-duration="800">Hubungi Kami</p>
+        <h2 class="section-title section-title-white" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">Ayo Bicara & Wujudkan Ide Anda</h2>
+        <div class="gold-rule" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="150"></div>
+        <p style="font-size:0.87rem; color:rgba(255,255,255,0.5); line-height:1.8;" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">Tim kami siap mendampingi Anda dari tahap awal konsultasi hingga produk digital Anda live dan menghasilkan.</p>
+        <div class="mt-4">
+          <div class="contact-info-item" data-aos="fade-up" data-aos-duration="600" data-aos-delay="250">
+            <div class="contact-icon"><i class="fa fa-map-marker-alt"></i></div>
+            <div>
+              <div class="contact-label">Alamat</div>
+              <div class="contact-value">Jl. Raya Darmo No. 88, Surabaya, Jawa Timur 60241</div>
+            </div>
+          </div>
+          <div class="contact-info-item" data-aos="fade-up" data-aos-duration="600" data-aos-delay="300">
+            <div class="contact-icon"><i class="fa fa-phone-alt"></i></div>
+            <div>
+              <div class="contact-label">Telepon</div>
+              <div class="contact-value">+62 812-3456-7890</div>
+            </div>
+          </div>
+          <div class="contact-info-item" data-aos="fade-up" data-aos-duration="600" data-aos-delay="350">
+            <div class="contact-icon"><i class="fa fa-envelope"></i></div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value">hello@Nexauradigital.id</div>
+            </div>
+          </div>
+          <div class="contact-info-item" data-aos="fade-up" data-aos-duration="600" data-aos-delay="400">
+            <div class="contact-icon"><i class="fa fa-clock"></i></div>
+            <div>
+              <div class="contact-label">Jam Operasional</div>
+              <div class="contact-value">Senin – Sabtu, 08.00 – 17.00 WIB</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 offset-lg-1">
+        <div class="contact-form-wrap" data-aos="fade-left" data-aos-duration="1000">
+          <h5 style="color:var(--white); font-weight:700; margin-bottom:24px;">Kirim Pesan</h5>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <input type="text" class="form-control-dark" placeholder="Nama Lengkap *" />
+            </div>
+            <div class="col-md-6">
+              <input type="email" class="form-control-dark" placeholder="Alamat Email *" />
+            </div>
+            <div class="col-md-6">
+              <input type="tel" class="form-control-dark" placeholder="Nomor WhatsApp" />
+            </div>
+            <div class="col-md-6">
+              <select class="form-control-dark" style="appearance:none; cursor:pointer;">
+                <option value="" style="background:#222">Pilih Layanan</option>
+                <option style="background:#222">Pembuatan Website</option>
+                <option style="background:#222">Customer Service</option>
+                <option style="background:#222">UI/UX Design</option>
+                <option style="background:#222">Digital Marketing</option>
+                <option style="background:#222">Mobile App</option>
+                <option style="background:#222">Chatbot AI</option>
+                <option style="background:#222">Lainnya</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <textarea class="form-control-dark" placeholder="Ceritakan kebutuhan proyek Anda..."></textarea>
+            </div>
+            <div class="col-12">
+              <button class="btn-gold w-100" onclick="handleSend(this)">
+                <i class="fa fa-paper-plane me-2"></i>Kirim Pesan
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────────────────────── FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">Nexaura<span>.</span>Digital</div>
+        <div class="footer-desc">Mitra digital terpercaya untuk bisnis Anda. Kami menghadirkan solusi teknologi yang inovatif, elegan, dan berdampak nyata sejak 2018.</div>
+        <div class="footer-socials">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Perusahaan</div>
+        <ul class="footer-links">
+          <li><a href="#about">Tentang Kami</a></li>
+          <li><a href="#team">Tim Kami</a></li>
+          <li><a href="#portfolio">Portofolio</a></li>
+          <li><a href="#testimonials">Testimoni</a></li>
+          <li><a href="#">Karir</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Layanan</div>
+        <ul class="footer-links">
+          <li><a href="#services">Website</a></li>
+          <li><a href="#services">Customer Service</a></li>
+          <li><a href="#services">UI/UX Design</a></li>
+          <li><a href="#services">Digital Marketing</a></li>
+          <li><a href="#services">Mobile App</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <div class="footer-heading">Newsletter</div>
+        <p style="font-size:0.8rem; color:rgba(255,255,255,0.4); line-height:1.7; margin-bottom:16px;">Dapatkan tips digital marketing dan update layanan terbaru kami.</p>
+        <!-- <div style="display:flex; gap:8px;">
+          <input type="email" placeholder="Email Anda" style="flex:1; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:8px; color:#fff; padding:10px 14px; font-size:0.82rem; font-family:var(--font);" />
+          <button class="btn-gold" style="padding: 10px 16px; white-space:nowrap; border-radius:8px;" onclick="this.innerHTML='<i class=\'fa fa-check\'></i>'">
+            <i class="fa fa-arrow-right"></i>
+          </button>
+        </div> -->
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 <span>Nexaura Digital</span>. All rights reserved.</div>
+      <div class="footer-copy">
+        <a href="#" style="color:rgba(255,255,255,0.3); text-decoration:none; margin:0 10px;">Privasi</a>
+        <a href="#" style="color:rgba(255,255,255,0.3); text-decoration:none; margin:0 10px;">Syarat & Ketentuan</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<a href="#hero" class="back-to-top" id="backTop"><i class="fa fa-arrow-up"></i></a>
+
+<!-- ────────────────────────────────────────────── JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  // Inisialisasi AOS
+  AOS.init({
+    duration: 800,
+    once: true,
+    offset: 100
+  });
+
+  /* Navbar scroll */
+  const navbar = document.getElementById('navbar');
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) { navbar.classList.add('scrolled'); backTop.classList.add('visible'); }
+    else { navbar.classList.remove('scrolled'); backTop.classList.remove('visible'); }
+  });
+
+  /* ──────────────────────────────────────────────
+     MOBILE MENU - FIX TOTAL 
+  ────────────────────────────────────────────── */
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const closeMenuBtn = document.getElementById('closeMenu');
+
+  // Fungsi untuk membuka menu
+  function openMobileMenu() {
+    mobileMenu.classList.add('open');
+    menuBtn.classList.add('open'); 
+    document.body.style.overflow = 'hidden'; // prevent scroll
+  }
+
+  // Fungsi untuk menutup menu
+  function closeMobileMenu() {
+    mobileMenu.classList.remove('open');
+    menuBtn.classList.remove('open');
+    document.body.style.overflow = ''; // restore scroll
+  }
+
+  // Event: klik tombol hamburger
+  if (menuBtn) {
+    menuBtn.addEventListener('click', openMobileMenu);
+  }
+
+  // Event: klik tombol X (close)
+  if (closeMenuBtn) {
+    closeMenuBtn.addEventListener('click', closeMobileMenu);
+  }
+
+  // Event: klik link di dalam mobile menu -> otomatis tutup
+  document.querySelectorAll('.mobile-nav-link').forEach(link => {
+    link.addEventListener('click', closeMobileMenu);
+  });
+
+  // Event: klik di luar menu (background) -> tutup
+  mobileMenu.addEventListener('click', (e) => {
+    if (e.target === mobileMenu) {
+      closeMobileMenu();
+    }
+  });
+
+  /* FAQ accordion */
+  document.querySelectorAll('[data-faq]').forEach(item => {
+    item.querySelector('.faq-header').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('[data-faq]').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-body').style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        item.querySelector('.faq-body').style.maxHeight = item.querySelector('.faq-body-inner').scrollHeight + 'px';
+      }
+    });
+  });
+
+    /* ──────────────────────────────────────────────
+     RATING BINTANG
+  ────────────────────────────────────────────── */
+  const stars = document.querySelectorAll('#ratingStars .rating-star');
+  const ratingInput = document.getElementById('testiRating');
+  
+  stars.forEach(star => {
+    star.addEventListener('click', function() {
+      const rating = parseInt(this.getAttribute('data-rating'));
+      ratingInput.value = rating;
+      
+      stars.forEach((s, idx) => {
+        if (idx < rating) {
+          s.classList.add('active');
+        } else {
+          s.classList.remove('active');
+        }
+      });
+    });
+  });
+  
+  // Set default rating 5
+  stars.forEach((s, idx) => {
+    if (idx < 5) s.classList.add('active');
+  });
+
+  /* ──────────────────────────────────────────────
+     KIRIM TESTIMONI KE TELEGRAM
+     GANTI BOT_TOKEN dan CHAT_ID dengan milik developer
+  ────────────────────────────────────────────── */
+  const BOT_TOKEN = '8851481096:AAEdLW7uJWK-1gz0URm69T8oyAtpN7sYvjU';  // GANTI dengan Bot Token developer
+  const CHAT_ID = '1101791976';    // GANTI dengan Chat ID developer (bisa pakai @getidsbot)
+  
+  const testimoniForm = document.getElementById('testimoniTeleForm');
+  const btnKirim = document.getElementById('btnKirimTesti');
+  const notifDiv = document.getElementById('notifTestimoni');
+  
+  testimoniForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const nama = document.getElementById('testiNama').value.trim();
+    const role = document.getElementById('testiRole').value.trim();
+    const pesan = document.getElementById('testiPesan').value.trim();
+    const rating = document.getElementById('testiRating').value;
+    const layanan = document.getElementById('testiLayanan').value;
+    
+    if (!nama || !role || !pesan) {
+      notifDiv.innerHTML = '<div class="alert alert-danger py-2">❌ Harap isi Nama, Posisi/Perusahaan, dan Testimoni!</div>';
+      return;
+    }
+    
+    // Buat bintang text (★★★★★)
+    const bintang = '★'.repeat(parseInt(rating)) + '☆'.repeat(5 - parseInt(rating));
+    
+    // Format pesan Telegram
+    let message = `📢 *TESTIMONI BARU DARI WEBSITE* 📢\n\n`;
+    message += `👤 *Nama:* ${escapeMarkdown(nama)}\n`;
+    message += `💼 *Posisi/Perusahaan:* ${escapeMarkdown(role)}\n`;
+    message += `⭐ *Rating:* ${bintang} (${rating}/5)\n`;
+    if (layanan) message += `🛠️ *Layanan:* ${escapeMarkdown(layanan)}\n`;
+    message += `📝 *Testimoni:*\n${escapeMarkdown(pesan)}\n\n`;
+    message += `🔧 *Catatan untuk developer:* Tambahkan testimoni ini secara manual ke bagian statis website.`;
+    
+    // Ubah tombol jadi loading
+    const originalText = btnKirim.innerHTML;
+    btnKirim.innerHTML = '<i class="fa fa-spinner fa-spin me-2"></i>Mengirim...';
+    btnKirim.disabled = true;
+    
+    try {
+      const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: CHAT_ID,
+          text: message,
+          parse_mode: 'Markdown'
+        })
+      });
+      
+      const result = await response.json();
+      
+      if (result.ok) {
+        notifDiv.innerHTML = '<div class="alert alert-success py-2">✅ Testimoni berhasil dikirim ke developer! Terima kasih 🙏</div>';
+        testimoniForm.reset();
+        // Reset rating ke 5
+        ratingInput.value = 5;
+        stars.forEach((s, idx) => {
+          if (idx < 5) s.classList.add('active');
+          else s.classList.remove('active');
+        });
+        setTimeout(() => {
+          notifDiv.innerHTML = '';
+        }, 5000);
+      } else {
+        notifDiv.innerHTML = `<div class="alert alert-danger py-2">❌ Gagal mengirim: ${result.description}</div>`;
+      }
+    } catch (error) {
+      notifDiv.innerHTML = `<div class="alert alert-danger py-2">❌ Error: ${error.message}</div>`;
+    } finally {
+      btnKirim.innerHTML = originalText;
+      btnKirim.disabled = false;
+    }
+  });
+  
+  // Fungsi bantu escape markdown
+  function escapeMarkdown(text) {
+    return text.replace(/[_*[\]()~`>#+\-=|{}.!]/g, '\\$&');
+  }
+
+  /* Contact send */
+ /* ──────────────────────────────────────────────
+   KIRIM PESAN KE WHATSAPP (REAL)
+────────────────────────────────────────────── */
+function handleSend(btn) {
+    // Ambil elemen form yang ada di dalam .contact-form-wrap
+    const formWrap = btn.closest('.contact-form-wrap');
+    if (!formWrap) return;
+
+    const namaInput = formWrap.querySelector('input[placeholder*="Nama Lengkap"]');
+    const emailInput = formWrap.querySelector('input[placeholder*="Alamat Email"]');
+    const waInput = formWrap.querySelector('input[placeholder*="Nomor WhatsApp"]');
+    const layananSelect = formWrap.querySelector('select');
+    const pesanTextarea = formWrap.querySelector('textarea');
+
+    // Validasi sederhana
+    const nama = namaInput ? namaInput.value.trim() : '';
+    const email = emailInput ? emailInput.value.trim() : '';
+    const wa = waInput ? waInput.value.trim() : '';
+    const layanan = layananSelect ? layananSelect.value : '';
+    const pesan = pesanTextarea ? pesanTextarea.value.trim() : '';
+
+    if (!nama || !email) {
+        btn.innerHTML = '<i class="fa fa-exclamation-triangle me-2"></i>Isi Nama & Email!';
+        btn.style.background = '#e67e22';
+        setTimeout(() => {
+            btn.innerHTML = '<i class="fa fa-paper-plane me-2"></i>Kirim Pesan';
+            btn.style.background = '';
+            btn.disabled = false;
+        }, 2000);
+        return;
+    }
+
+    // Ubah tombol menjadi loading
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin me-2"></i>Mengirim...';
+    btn.disabled = true;
+
+    // Nomor WhatsApp tujuan (GANTI DENGAN NOMOR PERUSAHAAN ANDA)
+    // Format: tanpa '+', tanpa spasi, dengan kode negara (contoh: 6281234567890)
+    const nomorTujuan = '6282142635182'; // <-- GANTI dengan nomor WhatsApp perusahaan Anda
+
+    // Buat pesan yang akan dikirim
+    let message = `*🟡 Nexaura Digital - Pesan Baru*%0A%0A`;
+    message += `*Nama:* ${encodeURIComponent(nama)}%0A`;
+    message += `*Email:* ${encodeURIComponent(email)}%0A`;
+    if (wa) message += `*WhatsApp:* ${encodeURIComponent(wa)}%0A`;
+    if (layanan && layanan !== 'Pilih Layanan') message += `*Layanan:* ${encodeURIComponent(layanan)}%0A`;
+    message += `*Pesan:* ${encodeURIComponent(pesan || '(Tidak ada pesan tambahan)')}%0A%0A`;
+    message += `_Pesan dikirim dari website Nexaura Digital_`;
+
+    // Buat URL WhatsApp API
+    const waUrl = `https://wa.me/${nomorTujuan}?text=${message}`;
+
+    // Simpan data ke localStorage jika ingin (opsional)
+    // Buka WhatsApp di tab baru
+    if (confirm(`Halo ${nama}, kami akan mengarahkan Anda ke WhatsApp untuk mengirim pesan. Lanjutkan?`)) {
+      window.open(waUrl, '_blank');
+    } else{
+      btn.innerHTML = '<i class="fa fa-paper-plane me-2"></i>Kirim Pesan';
+    btn.disabled = false;
+    return;
+    }
+
+    // Tampilkan sukses pada tombol
+    btn.innerHTML = '<i class="fa fa-check me-2"></i>Pesan Terkirim!';
+    btn.style.background = '#2ecc71';
+
+    // Reset form
+    if (namaInput) namaInput.value = '';
+    if (emailInput) emailInput.value = '';
+    if (waInput) waInput.value = '';
+    if (layananSelect) layananSelect.selectedIndex = 0;
+    if (pesanTextarea) pesanTextarea.value = '';
+
+    // Kembalikan tombol ke semula setelah 3 detik
+    setTimeout(() => {
+        btn.innerHTML = '<i class="fa fa-paper-plane me-2"></i>Kirim Pesan';
+        btn.style.background = '';
+        btn.disabled = false;
+    }, 3000);
+}
+
+  /* Smooth scroll for all internal links */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  /* Navbar active link highlight */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link-custom');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+    navLinks.forEach(l => {
+      l.style.color = l.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
+    });
+  });
+</script>
+</body>
+</html>
